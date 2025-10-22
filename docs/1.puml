@@ -1,0 +1,65 @@
+@startuml
+class GreenEndingState {
++ void play()
++ void onNext(TrafficLightContext)
+}
+
+class TrafficLightContext {
+- TrafficLightState currentState
+# int duration
+# int pulseDuration
+# int activeLightIndex
+# String soundEffectRoute
+# TrafficLightState nextState
++ TrafficLightState getNextState()
++ int getDuration()
++ int getPulseDuration()
++ int getActiveLightIndex()
++ String getSoundEffectRoute()
++ {abstract}void play()
++ {abstract}void onNext(TrafficLightContext)
+}
+
+
+abstract class TrafficLightContext$TrafficLightState {
++ void setState(TrafficLightState)
++ TrafficLightState getState()
++ void next()
+}
+
+class AmberLightState {
++ void play()
++ void onNext(TrafficLightContext)
+}
+
+class GreenLightState {
++ void play()
++ void onNext(TrafficLightContext)
+}
+
+class RedLightState {
++ void play()
++ void onNext(TrafficLightContext)
+}
+
+class Main {
++ {static} void main(String[])
+- {static} void sleep(int)
+}
+
+class TrafficLightPanel {
+- int activeLightIndex
++ void setActiveLightIndex(int)
+# void paintComponent(Graphics)
+}
+
+
+
+
+TrafficLightState <|-- GreenEndingState
+TrafficLightContext +.. TrafficLightContext$TrafficLightState
+TrafficLightState <|-- AmberLightState
+TrafficLightState <|-- GreenLightState
+TrafficLightState <|-- RedLightState
+JPanel <|-- TrafficLightPanel
+@enduml

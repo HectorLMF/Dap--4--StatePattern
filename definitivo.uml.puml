@@ -1,0 +1,61 @@
+@startuml
+class states.GreenLightState {
++ void onNext(TrafficLightContext)
+}
+
+class states.GreenEndingState {
++ void onNext(TrafficLightContext)
+}
+
+class states.AmberLightState {
++ void onNext(TrafficLightContext)
+}
+
+abstract class states.TrafficLightState {
+# int duration
+# int pulseDuration
+# int activeLightIndex
+# String soundEffectRoute
+# TrafficLightState nextState
++ void setNextState(TrafficLightState)
++ TrafficLightState getNextState()
++ int getDuration()
++ int getPulseDuration()
++ int getActiveLightIndex()
++ String getSoundEffectRoute()
++ void play(int)
++ {abstract}void onNext(TrafficLightContext)
+}
+
+
+class states.RedLightState {
++ void onNext(TrafficLightContext)
+}
+
+class core.TrafficLightContext {
+- TrafficLightState currentState
++ void setState(TrafficLightState)
++ TrafficLightState getState()
++ void next()
+}
+
+
+class ui.TrafficLightPanel {
+- int activeLightIndex
++ void setActiveLightIndex(int)
+# void paintComponent(Graphics)
+}
+
+
+class ui.Main {
++ {static} void main(String[])
+}
+
+
+
+states.TrafficLightState <|-- states.GreenLightState
+states.TrafficLightState <|-- states.GreenEndingState
+states.TrafficLightState <|-- states.AmberLightState
+states.TrafficLightState <|-- states.RedLightState
+ui.JPanel <|-- ui.TrafficLightPanel
+@enduml
