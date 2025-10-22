@@ -76,20 +76,7 @@ Durante el desarrollo se emplearon herramientas de IA (ChatGPT) para la generaci
 
 ---
 
-## 7. Tiempo Invertido VS Calculado
-
-| Feature                                 | Tiempo estimado | Tiempo invertido | Notas |
-|-----------------------------------------|-----------------|------------------|-------|
-| Análisis del problema y diseño UML      | 10 min          | 7 min            | Breve repaso del patrón State y análisis del problema |
-| Implementación del framework base       | 15 min          | 10 min           | Creación de la jerarquía de estados y contexto |
-| Implementación de la interfaz gráfica   | 15 min          | 10 min           | Swing y lógica de ciclo automático |
-| Implementación de sonidos               | 10 min          | 10 min           | Soporte para sonidos personalizados y beep |
-| Pruebas y depuración                    | 5 min           | 5 min            | Ejecución y validación |
-| **Total general**                       | **55 min**      | **42 min**       | |
-
----
-
-## 8. Instrucciones de uso
+## 7. Instrucciones de uso
 
 1. Coloca los archivos de sonido `.wav` que desees en la carpeta `/sound` en la raíz del proyecto.
 2. Ajusta las rutas de sonido en `Main.java` si es necesario.
