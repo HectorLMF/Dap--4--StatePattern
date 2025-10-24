@@ -1,5 +1,0 @@
-No se detecta código duplicado en GreenEndingState.java. Sin embargo, si hay duplicación en la lógica de los estados (RedLightState, AmberLightState, GreenLightState, GreenEndingState), se puede refactorizar para evitar repetición en constructores y métodos.
-
-Sugerencia: Si deseas eliminar duplicación entre los estados, se puede crear un constructor protegido en TrafficLightState y llamar a super(...) desde cada subclase, pasando los parámetros comunes.
-
-¿Quieres que realice esta refactorización para todos los estados?

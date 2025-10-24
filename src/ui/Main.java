@@ -19,6 +19,7 @@ public class Main {
             AmberLightState amber = new AmberLightState(null, amberSound);
             GreenLightState green = new GreenLightState(null, greenSound);
             GreenEndingState greenEnding = new GreenEndingState(null, greenEndingSound);
+            BlueLightState blue = new BlueLightState(null, greenSound);
 
             // Enlazar los estados correctamente
             red.setNextState(amber);
@@ -44,20 +45,30 @@ public class Main {
             // Hilo para cambiar de estado automáticamente
             new Thread(() -> {
                 while (true) {
+
                     TrafficLightState state = context.getState();
+
                     int idx = state.getActiveLightIndex();
+
                     if (state instanceof GreenEndingState) {
                         for (int i = 0; i < 3; i++) {
                             panel.setActiveLightIndex(2); // verde encendido
                             state.play(state.getPulseDuration() * 250);
                             panel.setActiveLightIndex(-1); // apagado
-                            try { Thread.sleep(state.getPulseDuration() * 250); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                            try {
+                                Thread.sleep(state.getPulseDuration() * 250);
+                            }
+                            catch (InterruptedException e) {
+                                Thread.currentThread().interrupt();
+                            }
                         }
-                    } else {
+                    }
+
+                    else {
                         panel.setActiveLightIndex(idx);
                         state.play(state.getDuration() * 250);
                     }
-                    context.next();
+                    context.next(blue);
                 }
             }).start();
         });

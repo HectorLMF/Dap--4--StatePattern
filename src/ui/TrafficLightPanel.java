@@ -13,14 +13,16 @@ public class TrafficLightPanel extends JPanel {
 
     @Override
     protected void paintComponent(Graphics g) {
+
         super.paintComponent(g);
         int width = getWidth();
         int height = getHeight();
         int lightDiameter = Math.min(width, height / 5);
         int x = (width - lightDiameter) / 2;
         int y = height / 8;
-        Color[] colors = {Color.RED, Color.ORANGE, Color.GREEN};
-        for (int i = 0; i < 3; i++) {
+        Color[] colors = {Color.RED, Color.ORANGE, Color.GREEN,Color.BLUE};
+
+        for (int i = 0; i < 4; i++) {
             g.setColor(Color.DARK_GRAY);
             g.fillOval(x, y + i * (lightDiameter + 10), lightDiameter, lightDiameter);
             if (i == activeLightIndex) {

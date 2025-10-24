@@ -4,7 +4,7 @@ import core.TrafficLightContext;
 
 public class GreenEndingState extends TrafficLightState {
     public GreenEndingState(TrafficLightState next, String soundEffectRoute) {
-        super(3, 1, 2, soundEffectRoute, next);
+        super(5, 1, 2, soundEffectRoute, next);
     }
 
     @Override

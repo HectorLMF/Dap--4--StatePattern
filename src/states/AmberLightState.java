@@ -4,7 +4,7 @@ import core.TrafficLightContext;
 
 public class AmberLightState extends TrafficLightState {
     public AmberLightState(TrafficLightState next, String soundEffectRoute) {
-        super(3, 3, 1, soundEffectRoute, next);
+        super(5, 1, 1, soundEffectRoute, next);
     }
 
     @Override

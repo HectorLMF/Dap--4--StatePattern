@@ -1,0 +1,43 @@
+@startuml
+interface FlightControlLaw {
+~ void handlePilotInput(double)
+~ void displayStatus()
+~ FlightControlLaw handleFailure()
+}
+
+class NormalLaw {
++ void handlePilotInput(double)
++ void displayStatus()
++ FlightControlLaw handleFailure()
+}
+
+class AlternateLaw {
++ void handlePilotInput(double)
++ void displayStatus()
++ FlightControlLaw handleFailure()
+}
+
+class DirectLaw {
++ void handlePilotInput(double)
++ void displayStatus()
++ FlightControlLaw handleFailure()
+}
+
+class FlightControlSystem {
+- FlightControlLaw currentLaw
++ void showStatus()
++ void receivePilotInput(double)
++ void handleFailure()
+}
+
+
+class AirbusFBWStateExample {
++ {static} void main(String[])
+}
+
+
+
+FlightControlLaw <|.. NormalLaw
+FlightControlLaw <|.. AlternateLaw
+FlightControlLaw <|.. DirectLaw
+@enduml
